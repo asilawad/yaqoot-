@@ -1,8 +1,9 @@
 [package]
 name = "yaqoot-medical"
-version = "1.0.1"
+version = "1.0.2"
 description = "Yaqoot Medical Clinic — offline-first patient records"
 edition = "2021"
+rust-version = "1.77.2"
 
 [lib]
 name = "yaqoot_medical_lib"
@@ -20,9 +21,18 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sqlx = { version = "0.8", default-features = false, features = ["sqlite", "runtime-tokio"] }
 
+# Windows 8.1 build: startup WebView2 runtime selection (src/webview2_select.rs)
+[target.'cfg(windows)'.dependencies]
+webview2-com-sys = "0.38"
+windows = { version = "0.61", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_Registry", "Win32_UI_WindowsAndMessaging"] }
+
 [profile.release]
 panic = "abort"
 codegen-units = 1
 lto = true
 opt-level = "s"
 strip = true
+
+# Windows 8.1: use the WebView2 loader from SDK 1.0.1518.46 (last one supporting Windows 7/8.x)
+[patch.crates-io]
+webview2-com-sys = { path = "vendor/webview2-com-sys" }

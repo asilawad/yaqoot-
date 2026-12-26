@@ -1,6 +1,6 @@
 {
   "name": "@workspace/yaqoot-medical",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "dev:tauri-frontend": "cross-env PORT=20342 BASE_PATH=/ vite --config vite.config.ts",
     "build:tauri-frontend": "cross-env PORT=20342 BASE_PATH=/ vite build --config vite.config.ts",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "tauri:build:win8": "cross-env STATIC_VCRUNTIME=false tauri build"
   },
   "devDependencies": {
     "@esbuild/win32-x64": "^0.28.2",

@@ -1,0 +1,10 @@
+[resolver]
+incompatible-rust-versions = "fallback"
+
+# Static C runtime: avoids needing the UCRT update (KB2999226) on Windows 8.1
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+
+# NOTE: the Tauri CLI forces STATIC_VCRUNTIME=true (dynamic UCRT) unless the env var is already
+# "false" when the CLI starts, so build with:  pnpm run tauri:build:win8

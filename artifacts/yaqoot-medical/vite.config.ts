@@ -53,10 +53,16 @@ export default defineConfig({
     },
     dedupe: ["react", "react-dom"],
   },
+  css: { lightningcss: { targets: { chrome: 109 << 16 } } },
   root: path.resolve(import.meta.dirname),
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    // Windows 8.1 build: WebView2 109 (Chromium 109)
+    target: "chrome109",
+    cssTarget: "chrome109",
+    // Lightning CSS lowers Tailwind 4 oklch() colors to rgb for Chromium 109
+    cssMinify: "lightningcss",
   },
   server: {
     port,
